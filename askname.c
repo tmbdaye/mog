@@ -8,5 +8,8 @@ void askname(char *first, char *last)
     first[strlen(first)-1] = '\0';
 
     printf("Now enter your last name: ");
-    gets(last);
+    if (fgets(last, 255, stdin) != NULL)
+        last[strcspn(last, "\n")] = '\0';
+    else
+        last[0] = '\0';
 }
